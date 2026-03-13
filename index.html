@@ -1,0 +1,218 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Alex’S Burger</title>
+  <meta name="description" content="Alex’S Burger - Comida rápida en Artigas. Hamburguesas, panchos, chivitos y más. Pedidos por WhatsApp." />
+
+  <meta http-equiv="Content-Security-Policy"
+        content="
+        default-src 'self';
+        img-src 'self' data:;
+        style-src 'self' 'unsafe-inline';
+        script-src 'self' 'unsafe-inline';
+        connect-src 'self';
+        font-src 'self';
+        object-src 'none';
+        frame-ancestors 'none';
+        base-uri 'self';
+        form-action 'self';
+        ">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="no-referrer">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=()">
+  <meta name="robots" content="noindex,nofollow">
+
+  <link rel="icon" href="img/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    #banner {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .slider {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .slide:nth-child(1) {
+      background-image: url("img/banners/banner-1.jpg");
+    }
+
+    .slide:nth-child(2) {
+      background-image: url("img/banners/banner-2.jpg");
+    }
+
+    .slide:nth-child(3) {
+      background-image: url("img/banners/banner-3.jpg");
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="container header-content">
+      <h1 class="logo">Alex’S Burger</h1>
+      <nav class="nav">
+        <a href="#menu">Menú</a>
+        <button id="cart-button">
+          Carrito <span id="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="banner">
+    <div class="slider" id="slider">
+      <div class="slide active"></div>
+      <div class="slide"></div>
+      <div class="slide"></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="container">
+      <h2>Menú</h2>
+
+      <div id="category-filters" class="filters">
+        <button data-category="all" class="active">Todos</button>
+        <button data-category="sandwiches">Sandwiches</button>
+        <button data-category="panchos">Panchos</button>
+        <button data-category="hamburguesas">Hamburguesas</button>
+        <button data-category="chivitos">Chivitos</button>
+        <button data-category="papas">Papas</button>
+        <button data-category="bebidas-no-alcoholicas">Bebidas</button>
+        <button data-category="bebidas-alcoholicas">Bebidas alcohólicas</button>
+      </div>
+
+      <div id="products" class="products-grid"></div>
+    </div>
+  </section>
+
+  <aside id="cart" class="cart hidden">
+    <div class="cart-header">
+      <h3>Tu pedido</h3>
+      <button id="close-cart">X</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <p>Total: $<span id="cart-total">0</span></p>
+      <button id="checkout">Hacer pedido</button>
+    </div>
+  </aside>
+
+<section id="info-bar">
+  <div class="info-wrapper">
+
+    <div class="info-block">
+      <h3>Horarios</h3>
+      <p>Viernes a Miércoles: 20:00 – 02:00</p>
+      <p>Jueves: Cerrado</p>
+    </div>
+
+    <div class="info-block right">
+      <h3>Ubicación</h3>
+      <p id="address-text">
+        Queguay esquina, 55000 Artigas, Departamento de Artigas
+      </p>
+      <button id="map-btn">Ver</button>
+    </div>
+
+  </div>
+</section>
+
+  <footer id="footer">
+    <div class="container footer-accordion">
+
+      <div class="accordion-item">
+        <button class="accordion-title">Horarios</button>
+        <div class="accordion-content">
+          <p>Sábado a Miércoles y Viernes: 20:00 – 02:00</p>
+          <p>Jueves: Cerrado</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-title">Dirección</button>
+        <div class="accordion-content">
+          <p>Queguay esquina, 55000 Artigas, Departamento de Artigas</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-title">WhatsApp</button>
+        <div class="accordion-content">
+          <p>099 054 491</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-title">Dueño</button>
+        <div class="accordion-content">
+          <p>Alex_Abreu</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-title">Creador de la Web</button>
+        <div class="accordion-content">
+          <p>Facundo Morales</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© Alex’S Burger 2026</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 4000);
+
+    document.getElementById('map-btn').addEventListener('click', () => {
+      const address = encodeURIComponent('Queguay esquina, Artigas Uruguay');
+      const isApple = /iPhone|iPad|Macintosh/i.test(navigator.userAgent);
+
+      const url = isApple
+        ? `https://maps.apple.com/?q=${address}`
+        : `https://www.google.com/maps/search/?api=1&query=${address}`;
+
+      window.open(url, '_blank');
+    });
+  </script>
+
+</body>
+</html>
